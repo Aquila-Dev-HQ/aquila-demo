@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/example
+  jpa:
+    hibernate:
+      # validate: Hibernate only checks the host's tables match its entities; Flyway creates them.
+      ddl-auto: validate
+  servlet:
+    multipart:
+      # Boot's own default is 1MB per file; these must be ABOVE aquila.cms.media.max-upload-size (10MB); the request limit needs headroom for multipart framing.
+      max-file-size: 11MB
+      max-request-size: 12MB
+
+aquila:
+  cms:
+    site-name: Example Site
+    admin:
+      username: admin
+      # DEMO ONLY: this is the bcrypt hash of "admin"/"admin". Generate your own (see docs/using-aquila-cms.md in the aquila-cms repository).
+      password-hash: "{bcrypt}$2a$10$IfWCYbMC1istxocR7zuLFOzEGGiKaU0u/oHx6.iGhY5zOyHfxWjRy"

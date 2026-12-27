@@ -1,0 +1,7 @@
+<!--/*
+  Draws a HeroBlock. It is a piece of HTML, not a document; the pages module writes the
+  <div class="block block-hero ..."> around it. "block" holds the block's values as a visitor may see them.
+*/-->
+<h2 th:text="${block.heading}">Heading</h2>
+<img th:if="${block.image}" th:src="${block.image.url}" th:alt="${block.image.altText}">
+<th:block th:utext="${block.text}">Text</th:block>

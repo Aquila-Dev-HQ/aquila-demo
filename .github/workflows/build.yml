@@ -1,0 +1,72 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Anybody can open a pull request, and it runs this workflow with their code: the workflow may read the repository and
+# nothing else.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+# The repositories are checked out next to each other, as on a developer's machine.
+# This site's front end needs that too: it takes the platform's npm package from the folder ../aquila-cms.
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: aquila-demo
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7.0.1
+        with:
+          path: aquila-demo
+          persist-credentials: false
+
+      - name: Check out the platform
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: Aquila-Dev-HQ/aquila-cms
+          ref: main
+          path: aquila-cms
+          # The secret exists only while the repositories are private. Without it, and always in a pull request from a
+          # fork, which gets no secrets, this is the workflow's own token, which can only read.
+          token: ${{ secrets.STAGING_READ_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Check out the pages module
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: Aquila-Dev-HQ/aquila-page
+          ref: main
+          path: aquila-page
+          token: ${{ secrets.STAGING_READ_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # The platform and the pages module have their own workflows for their tests.
+      - name: Install the platform
+        working-directory: aquila-cms
+        run: mvn -B -DskipTests -DskipITs install
+
+      - name: Install the pages module
+        working-directory: aquila-page
+        run: mvn -B -DskipTests -DskipITs install
+
+      - name: Build and test
+        run: mvn -B verify

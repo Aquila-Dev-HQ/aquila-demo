@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- The Aquila platform's parent, for the versions it pins (Spring Boot, Node, the front-end plugin). It lives in
+       another repository (aquila-cms), so Maven takes it from the local repository (~/.m2), where "mvn install" there
+       puts it; the empty relativePath says "don't look in the folder above". -->
+  <parent>
+    <groupId>dev.aquila-cms</groupId>
+    <artifactId>aquila-cms-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath/>
+  </parent>
+
+  <artifactId>aquila-demo</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>Aquila demo site (a host application using the platform and its modules)</name>
+
+  <properties>
+    <!-- The versions this site runs on: the platform (aquila-cms repository) and each module (its own repository). -->
+    <aquila.version>0.1.0-SNAPSHOT</aquila.version>
+    <aquila-page.version>0.1.0-SNAPSHOT</aquila-page.version>
+    <!-- A site to run, not a library: it never goes to Maven Central. This repository has no release workflow, and those of
+         the platform and the modules upload only what their .github/scripts/published.txt names (release-files.sh
+         refuses any other file). So the profile "release" of the parent makes nothing extra for it. -->
+    <maven.source.skip>true</maven.source.skip>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>dev.aquila-cms</groupId>
+      <artifactId>aquila-cms</artifactId>
+      <version>${aquila.version}</version>
+    </dependency>
+    <!-- Pages at /{slug}, drawn by the templates in src/main/resources/templates; brings Thymeleaf with it. -->
+    <dependency>
+      <groupId>dev.aquila-cms</groupId>
+      <artifactId>aquila-page</artifactId>
+      <version>${aquila-page.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <!-- The host's OWN Flyway (Boot's auto-config runs db/migration). The CMS runs a second, separate one. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-flyway</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- This is the site's own front end build, which any Spring + Vue site has; it is not something Aquila requires.
+           Vite writes into target/classes/static, which Spring Boot serves at /. -->
+      <!-- The "m2e ignore" lines tell an IDE's Maven support (VS Code's Java extension, Eclipse) not to run these npm
+           steps itself. Without them the IDE runs "npm ci" whenever it refreshes the project, and that deletes
+           node_modules under a build running in a terminal. -->
+      <plugin>
+        <groupId>com.github.eirslett</groupId>
+        <artifactId>frontend-maven-plugin</artifactId>
+        <version>${frontend-maven-plugin.version}</version>
+        <configuration>
+          <workingDirectory>frontend</workingDirectory>
+          <!-- Node and npm are downloaded into target/ (not frontend/), so they are not committed. -->
+          <nodeVersion>${node.version}</nodeVersion>
+          <installDirectory>${project.build.directory}</installDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <id>install-node-and-npm</id>
+            <?m2e ignore?>
+            <goals><goal>install-node-and-npm</goal></goals>
+            <phase>generate-resources</phase>
+          </execution>
+          <execution>
+            <id>npm-ci</id>
+            <?m2e ignore?>
+            <goals><goal>npm</goal></goals>
+            <phase>generate-resources</phase>
+            <configuration><arguments>ci</arguments></configuration>
+          </execution>
+          <execution>
+            <id>npm-build</id>
+            <?m2e ignore?>
+            <goals><goal>npm</goal></goals>
+            <phase>generate-resources</phase>
+            <configuration><arguments>run build</arguments></configuration>
+          </execution>
+          <execution>
+            <id>npm-test</id>
+            <?m2e ignore?>
+            <goals><goal>npm</goal></goals>
+            <phase>test</phase>
+            <configuration>
+              <arguments>run test</arguments>
+              <skip>${skipTests}</skip>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- repackage turns the jar into a runnable "fat jar"; spring-boot:run starts the app from Maven. -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <!-- The repackaged jar keeps classes under BOOT-INF/, which tests cannot scan; use the plain classes. -->
+          <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

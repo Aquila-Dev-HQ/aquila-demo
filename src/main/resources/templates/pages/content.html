@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--/*
+  Drawn by Thymeleaf, which fills this HTML file with data on the server. Every file in templates/pages/ is offered as
+  the "File" of a template in the admin. A th:* attribute replaces the text or attribute written beside it. This comment
+  style is Thymeleaf's own and isn't sent to the visitor.
+*/-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${page.title}">Page title</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+    img { max-width: 100%; height: auto; }
+    .block { margin: 1.5rem 0; }
+    .block-hero { padding: 1rem 1.5rem; background: #eef3f8; }
+    .banner-lg { padding: 3rem 1.5rem; font-size: 1.25rem; }
+    footer { margin-top: 3rem; border-top: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <header>
+    <!--/*
+      @{/} is the site's root, wherever the site is deployed. A page with "Home page?" ticked
+      answers there; without one it is this site's Vue front end. For a link to a page, use pageUrls.of(page).
+    */-->
+    <nav>
+      <a href="/" th:href="@{/}">Home</a>
+    </nav>
+    <!--/* th:text escapes: the value is shown as text, never read as HTML. */-->
+    <h1 th:text="${page.title}">Page title</h1>
+  </header>
+  <!--/* The page's blocks go here. The template needs a slot with the key "content", set up in the admin. */-->
+  <main><aquila:slot name="content"/></main>
+  <!--/* latestPosts is there if the template has LatestPostsData as its controller. isEmpty is true for null too. */-->
+  <footer th:unless="${#lists.isEmpty(latestPosts)}">
+    <h2>Latest posts</h2>
+    <ul>
+      <li th:each="post : ${latestPosts}">
+        <a href="/posts/slug" th:href="@{/posts/{slug}(slug=${post.publication.slug})}" th:text="${post.title}">Post</a>
+      </li>
+    </ul>
+  </footer>
+</body>
+</html>
