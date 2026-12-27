@@ -13,8 +13,10 @@ The other repositories:
 
 Licence: Apache License 2.0 (see [`LICENSE`](LICENSE)).
 
-**Aquila is not published yet.** No release exists, so for now you build the packages from source: first `aquila-cms`, then
-`aquila-page`, then this site (see [Building and running](#building-and-running)).
+**This site follows the development versions** of the platform and the pages module, so it is built from their sources:
+first `aquila-cms`, then `aquila-page`, then this site (see [Building and running](#building-and-running)). To start a site
+of your own on the released packages from Maven Central, use the
+[`aquila` tool](https://github.com/Aquila-Dev-HQ/aquila-cli).
 
 What it shows:
 
