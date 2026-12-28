@@ -16,5 +16,5 @@ aquila:
     site-name: Example Site
     admin:
       username: admin
-      # DEMO ONLY: this is the bcrypt hash of "admin"/"admin". Generate your own (see docs/using-aquila-cms.md in the aquila-cms repository).
+      # DEMO ONLY: this is the bcrypt hash of "admin"/"admin". Generate your own (see https://docs.aquila-cms.dev/start/configuration).
       password-hash: "{bcrypt}$2a$10$IfWCYbMC1istxocR7zuLFOzEGGiKaU0u/oHx6.iGhY5zOyHfxWjRy"

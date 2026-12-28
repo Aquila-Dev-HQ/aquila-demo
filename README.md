@@ -9,9 +9,12 @@ The other repositories:
 - [`aquila-cms`](https://github.com/Aquila-Dev-HQ/aquila-cms): the platform, the CMS itself.
 - [`aquila-page`](https://github.com/Aquila-Dev-HQ/aquila-page): the pages module.
 - [`aquila-cli`](https://github.com/Aquila-Dev-HQ/aquila-cli): the `aquila` command-line tool, which creates and runs sites.
-- [`aquila-cms-docs`](https://github.com/Aquila-Dev-HQ/aquila-cms-docs): the documentation site (only a starting point so far).
+- [`aquila-cms-docs`](https://github.com/Aquila-Dev-HQ/aquila-cms-docs): the source of the documentation site.
 
 Licence: Apache License 2.0 (see [`LICENSE`](LICENSE)).
+
+**The documentation is at <https://docs.aquila-cms.dev>.** It describes release 0.1.0; this site may use things that
+are newer.
 
 **This site follows the development versions** of the platform and the pages module, so it is built from their sources:
 first `aquila-cms`, then `aquila-page`, then this site (see [Building and running](#building-and-running)). To start a site
@@ -68,7 +71,8 @@ Templates are made in the admin, so do this once in a new database. Log in at `/
 7. **Open `/<slug>`.** Ticking "Home page?" and publishing again puts the page at `/`, in place of the Vue blog list.
 
 A CSS class does something only if the page has a rule for it; `banner-lg` is in the `<style>` of `content.html`. The
-module's `README.md` explains templates, blocks and controllers.
+documentation explains templates, blocks and page controllers, beginning at
+[Pages](https://docs.aquila-cms.dev/pages/overview).
 
 ## Working on the front end with hot reload
 
