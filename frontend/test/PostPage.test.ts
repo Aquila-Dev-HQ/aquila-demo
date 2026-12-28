@@ -4,7 +4,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 const mocks = vi.hoisted(() => ({ useEntry: vi.fn() }))
-vi.mock('@aquila/cms-client', () => ({ useEntry: mocks.useEntry }))
+vi.mock('@aquila-cms/client', () => ({ useEntry: mocks.useEntry }))
 
 import PostPage from '../src/views/PostPage.vue'
 

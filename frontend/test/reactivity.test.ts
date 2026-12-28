@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
-import { useEntries } from '@aquila/cms-client'
+import { useEntries } from '@aquila-cms/client'
 
 // End-to-end reactivity through the real client: the composable must update this app's component.
 // It would catch a duplicate-Vue regression if the resolver ever produced one (see `dedupe` in vite.config.ts).

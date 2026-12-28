@@ -4,7 +4,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 const mocks = vi.hoisted(() => ({ useEntries: vi.fn() }))
-vi.mock('@aquila/cms-client', () => ({ useEntries: mocks.useEntries }))
+vi.mock('@aquila-cms/client', () => ({ useEntries: mocks.useEntries }))
 
 import PostList from '../src/views/PostList.vue'
 

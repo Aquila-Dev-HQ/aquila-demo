@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
-import { useEntry } from '@aquila/cms-client'
+import { useEntry } from '@aquila-cms/client'
 import { formatDate, titleOf, type Post } from '../post'
 
 const route = useRoute()

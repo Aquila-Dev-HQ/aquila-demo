@@ -1,4 +1,4 @@
-import type { CmsMedia } from '@aquila/cms-client'
+import type { CmsMedia } from '@aquila-cms/client'
 
 /** The fields of the example site's `blog-post` content type. Any of them may be null. */
 export interface Post {

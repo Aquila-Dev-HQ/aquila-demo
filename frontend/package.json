@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@aquila/cms-client": "file:../../aquila-cms/aquila-cms/client",
+    "@aquila-cms/client": "file:../../aquila-cms/aquila-cms/client",
     "vue": "3.5.47",
     "vue-router": "5.7.1"
   },

@@ -22,7 +22,7 @@ What it shows:
 
 - **The CMS** (`aquila-cms`): a blog whose types are JPA entities in `src/main/java/dev/aquilacms/example/blog/`, with
   their tables in `db/migration/V2__blog.sql` and label overrides in `messages.properties`.
-- **A Vue front end** in `frontend/` that reads the public API through `@aquila/cms-client`: a blog list at `/` and a
+- **A Vue front end** in `frontend/` that reads the public API through `@aquila-cms/client`: a blog list at `/` and a
   post at `/posts/:slug`.
 - **Pages** (`aquila-page`), made of blocks:
   - `templates/pages/content.html`, a template file with one slot, `content`;
