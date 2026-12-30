@@ -5,8 +5,7 @@
 
   <!-- The Aquila platform's parent, for the versions it pins (Spring Boot, Node, the front-end plugin). It is part of
        the platform's release, which Maven downloads; the empty relativePath says "don't look in the folder above".
-       The pages module below is a development version until its release 0.2.0 is published: until then
-       "mvn install" in the aquila-page repository puts it into the local repository (~/.m2). -->
+       The pages module below is a release too. -->
   <parent>
     <groupId>dev.aquila-cms</groupId>
     <artifactId>aquila-cms-parent</artifactId>
@@ -22,7 +21,7 @@
   <properties>
     <!-- The versions this site runs on: the platform (aquila-cms repository) and each module (its own repository). -->
     <aquila.version>0.1.0</aquila.version>
-    <aquila-page.version>0.2.0-SNAPSHOT</aquila-page.version>
+    <aquila-page.version>0.2.0</aquila-page.version>
     <!-- A site to run, not a library: it never goes to Maven Central. This repository has no release workflow, and those of
          the platform and the modules upload only what their .github/scripts/published.txt names (release-files.sh
          refuses any other file). So the profile "release" of the parent makes nothing extra for it. -->
