@@ -17,9 +17,10 @@ Licence: Apache License 2.0 (see [`LICENSE`](LICENSE)).
 **The documentation is at <https://docs.aquila-cms.dev>.** It describes release 0.1.0; this site may use things that
 are newer.
 
-**This site follows the development versions** of the platform and the pages module, so it is built from their sources:
-first `aquila-cms`, then `aquila-page`, then this site (see [Building and running](#building-and-running)). To start a site
-of your own on the released packages from Maven Central, use the
+**This site is built on the platform's release** named in `pom.xml`, 0.1.0, which Maven downloads. It is built on the
+pages module's version named there too, which is a development version until the module's release 0.2.0 is published, so
+it has to be installed from the `aquila-page` repository first (see [Building and running](#building-and-running)). To
+start a site of your own on the released packages from Maven Central, use the
 [`aquila` tool](https://github.com/Aquila-Dev-HQ/aquila-cli).
 
 What it shows:
@@ -39,9 +40,10 @@ What it shows:
 
 ## Building and running
 
-The site is built against the platform (the `aquila-cms` repository) and the modules (`aquila-page`), which Maven takes
-from your local repository (`~/.m2`). The front end also reads the client package straight from the platform's folder,
-so the three repositories have to be checked out next to each other:
+The site is built against the platform's release, which Maven downloads, and the pages module (`aquila-page`), which
+Maven takes from your local repository (`~/.m2`) until the module's release is published. The front end reads the client
+package straight from the platform's folder (the `aquila-cms` repository), so the three repositories have to be checked
+out next to each other:
 
 ```
 projects/
@@ -50,9 +52,10 @@ projects/
   aquila-demo/    this site
 ```
 
-- **Everything in one go:** `./build-all.sh` installs the platform, then the module, then builds this site. Use it after
-  a change to either of the other two.
-- **Only this site**, when the others are already installed: `mvn -q clean install`.
+- **Everything in one go:** `./build-all.sh` installs the platform, then the module, then builds this site. Use it the
+  first time, and after a change to the module or to the platform's client package. The site's Java side stays on the
+  platform's release, whatever the platform's folder holds.
+- **Only this site**, when the module is installed and the client package is built: `mvn -q clean install`.
 - **Run it:** `mvn spring-boot:run`, then open <http://localhost:8080/>. The admin is at `/cms/admin/`: sign in as `admin`
   with the password `admin`. That login is for trying things on your own machine only: never use it on a site that
   others can reach. The database is a file under `data/`, which git ignores.
