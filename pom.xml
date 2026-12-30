@@ -9,7 +9,7 @@
   <parent>
     <groupId>dev.aquila-cms</groupId>
     <artifactId>aquila-cms-parent</artifactId>
-    <version>0.2.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <relativePath/>
   </parent>
 
@@ -20,7 +20,7 @@
 
   <properties>
     <!-- The versions this site runs on: the platform (aquila-cms repository) and each module (its own repository). -->
-    <aquila.version>0.2.0-SNAPSHOT</aquila.version>
+    <aquila.version>0.1.0</aquila.version>
     <aquila-page.version>0.2.0-SNAPSHOT</aquila-page.version>
     <!-- A site to run, not a library: it never goes to Maven Central. This repository has no release workflow, and those of
          the platform and the modules upload only what their .github/scripts/published.txt names (release-files.sh
