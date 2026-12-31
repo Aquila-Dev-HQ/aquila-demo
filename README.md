@@ -9,6 +9,7 @@ The other repositories:
 - [`aquila-cms`](https://github.com/Aquila-Dev-HQ/aquila-cms): the platform, the CMS itself.
 - [`aquila-page`](https://github.com/Aquila-Dev-HQ/aquila-page): the pages module.
 - [`aquila-design`](https://github.com/Aquila-Dev-HQ/aquila-design): the design system module.
+- [`aquila-components`](https://github.com/Aquila-Dev-HQ/aquila-components): the components module, ready-made blocks for pages.
 - [`aquila-cli`](https://github.com/Aquila-Dev-HQ/aquila-cli): the `aquila` command-line tool, which creates and runs sites.
 - [`aquila-cms-docs`](https://github.com/Aquila-Dev-HQ/aquila-cms-docs): the source of the documentation site.
 
